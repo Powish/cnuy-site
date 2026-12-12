@@ -48,7 +48,6 @@ function playVideo() {
   const video = document.querySelector('.video video');
   const overlay = document.getElementById('overlay');
   if (video.paused) {
-    video.volume = 0.6;
     video.play();
     overlay.textContent = 'Click to pause!';
   } else {
@@ -58,5 +57,4 @@ function playVideo() {
 }
 </script>
 </body>
-</html>
-
+</body>
