@@ -1,116 +1,45 @@
 <!doctype html>
 <html lang="en" prefix="og: https://ogp.me/ns#">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cunny.mov</title>
-  <meta name="theme-color" content="#FFDE34">
-  <meta property="og:type" content="video.other">
-  <meta property="og:url" content="https://cunny.mov/">
-  <meta property="og:video" content="https://uoh.lolis.club/raw/cunny_creek.webm">
-  <meta property="og:video:secure_url" content="https://uoh.lolis.club/raw/cunny_creek.webm">
-  <meta property="og:video:type" content="video/webm">
-  <meta property="og:video:width" content="1920">
-  <meta property="og:video:height" content="1080">
-  <link rel="icon" href="favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="favicon-16x16.png" type="image/png" sizes="16x16">
-  <style>
-    body {
-      margin: 0;
-      background: #000;
-      color: #fff;
-    }
-
-    main {
-      display: grid;
-      min-height: 100vh;
-      min-height: 100dvh;
-      place-items: center;
-    }
-
-    video {
-      display: block;
-      width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      object-fit: contain;
-    }
-
-    button {
-      position: fixed;
-      top: 0;
-      right: 0;
-      margin: .2em .5em;
-      padding: .1em .2em;
-      border: 0;
-      background: transparent;
-      color: inherit;
-      font: 200 clamp(2rem, 8vw, 7rem) system-ui, sans-serif;
-      text-shadow: 0 1px 4px #000, 0 0 12px #000;
-      cursor: pointer;
-    }
-
-    button:focus-visible {
-      outline: 2px solid #FFDE34;
-    }
-
-    [data-interactive] video {
-      cursor: pointer;
-    }
-
-    #playback-status {
-      position: fixed;
-      bottom: 1rem;
-      left: 1rem;
-      margin: 0;
-      background: #000;
-      font: 1rem system-ui, sans-serif;
-    }
-  </style>
+    <meta charset="utf-8">
+    <title>cunny.mov</title>
+    <meta content="https://cunny.mov/" property="og:url" />
+    <meta content="video.other" property="og:type" />
+    <meta content="https://uoh.lolis.club/raw/cunny_creek.webm" property="og:video" />
+    <meta content="https://uoh.lolis.club/raw/cunny_creek.webm" property="og:video:secure_url" />
+    <meta content="video/webm" property="og:video:type" />
+    <meta content="1920" property="og:video:width" />
+    <meta content="1080" property="og:video:height" />
+    <meta content="#FFDE34" data-react-helmet="true" name="theme-color" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1.0">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<style type="text/css">
+html {
+        overflow: hidden;
+}
+</style>
+<link rel="stylesheet" type="text/css" href="./src/assets/style.css">
 </head>
-<body>
-  <main>
-    <video src="https://uoh.lolis.club/raw/cunny_creek.webm" controls loop playsinline preload="metadata"></video>
-    <button type="button" hidden>Click to play!</button>
-    <p id="playback-status" role="status"></p>
-  </main>
-  <script>
-    const video = document.querySelector('video');
-    const toggle = document.querySelector('button');
-    const status = document.querySelector('#playback-status');
-
-    video.volume = 0.6;
-    video.controls = false;
-    toggle.hidden = false;
-    video.parentElement.dataset.interactive = '';
-
-    async function togglePlayback() {
-      if (!video.paused) {
-        video.pause();
-        return;
-      }
-
-      try {
-        await video.play();
-        status.textContent = '';
-      } catch (error) {
-        if (error.name !== 'AbortError') {
-          status.textContent = 'The video could not play.';
-        }
-      }
-    }
-
-    toggle.addEventListener('click', togglePlayback);
-    video.addEventListener('click', togglePlayback);
-    video.addEventListener('play', () => {
-      toggle.textContent = 'Click to pause!';
-    });
-    video.addEventListener('pause', () => {
-      toggle.textContent = 'Click to play!';
-    });
-    video.addEventListener('error', () => {
-      status.textContent = 'The video could not load.';
-    });
-  </script>
+  <body>
+    <!--Video -->
+<div class="video" onclick="playVideo()">
+<video loop onloadstart="this.volume=0.6"><source src="https://uoh.lolis.club/raw/cunny_creek.webm" type="video/webm"></video>
+</div>
+<div id="overlay" onclick="playVideo()">Click to play!</div>
+      <script>
+function playVideo() {
+  const video = document.querySelector('.video video');
+  const overlay = document.getElementById('overlay');
+  if (video.paused) {
+    video.play();
+    overlay.textContent = 'Click to pause!';
+  } else {
+    video.pause();
+    overlay.textContent = 'Click to play!';
+  }
+}
+</script>
 </body>
 </html>
+
